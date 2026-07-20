@@ -1,0 +1,222 @@
+﻿<Window x:Class="PDVnet.ControleCaixa.UI.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:PDVnet.ControleCaixa.UI"
+        mc:Ignorable="d"
+        Title="Controle de Caixa"
+        Height="700"
+        Width="1100"
+        WindowStartupLocation="CenterScreen">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <Grid Grid.Row="0" Margin="20">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+
+            <Border Grid.Column="0"
+                    Padding="20"
+                    Margin="5"
+                    BorderBrush="Gray"
+                    BorderThickness="1"
+                    CornerRadius="8">
+                <StackPanel>
+                    <TextBlock Text="Saldo Atual" FontSize="16" />
+
+                    <TextBlock x:Name="txtSaldo"
+                               Text="R$ 0,00"
+                               FontSize="28"
+                               FontWeight="Bold" />
+                </StackPanel>
+            </Border>
+
+            <Border Grid.Column="1"
+                    Padding="20"
+                    Margin="5"
+                    BorderBrush="Gray"
+                    BorderThickness="1"
+                    CornerRadius="8">
+                <StackPanel>
+                    <TextBlock Text="Total de Movimentações" FontSize="16" />
+
+                    <TextBlock x:Name="txtTotalMovimentacoes"
+                               Text="0"
+                               FontSize="28"
+                               FontWeight="Bold" />
+                </StackPanel>
+            </Border>
+
+            <Border Grid.Column="2"
+                    Padding="20"
+                    Margin="5"
+                    BorderBrush="Gray"
+                    BorderThickness="1"
+                    CornerRadius="8">
+                <StackPanel>
+                    <TextBlock Text="Status do Saldo" FontSize="16" />
+
+                    <TextBlock x:Name="txtAlertaSaldo"
+                               Text="Saldo normal"
+                               FontSize="20"
+                               FontWeight="Bold" />
+
+                    <TextBlock Text="Saldo mínimo:" Margin="0,10,0,2" />
+
+                    <TextBox x:Name="txtSaldoMinimo"
+                             Text="100"
+                             Width="100"
+                             TextChanged="txtSaldoMinimo_TextChanged" />
+                </StackPanel>
+            </Border>
+        </Grid>
+
+        <Border Grid.Row="1"
+                Margin="20,0,20,20"
+                Padding="20"
+                BorderBrush="Gray"
+                BorderThickness="1"
+                CornerRadius="8">
+            <StackPanel>
+                <TextBlock Text="Nova Movimentação"
+                           FontSize="20"
+                           FontWeight="Bold"
+                           Margin="0,0,0,15" />
+
+                <TextBlock Text="Descrição" />
+
+                <TextBox x:Name="txtDescricao"
+                         Height="30"
+                         Margin="0,5,0,0" 
+                         MaxLength="200"/>
+
+                <TextBlock Text="Tipo" Margin="0,10,0,0" />
+
+                <ComboBox x:Name="cmbTipo"
+                          Height="30"
+                          Margin="0,5,0,0">
+                    <ComboBoxItem Content="Entrada" />
+                    <ComboBoxItem Content="Saída" />
+                </ComboBox>
+
+                <TextBlock Text="Categoria" Margin="0,10,0,0" />
+
+                <TextBox x:Name="txtCategoria"
+                         Height="30"
+                         Margin="0,5,0,0" 
+                         MaxLength="100"/>
+
+                <TextBlock Text="Valor" Margin="0,10,0,0" />
+
+                <TextBox x:Name="txtValor"
+                         Height="30"
+                         Margin="0,5,0,0" />
+
+                <StackPanel Orientation="Horizontal" Margin="0,20,0,0">
+                    <Button x:Name="btnSalvar"
+                            Content="Salvar"
+                            Height="35"
+                            Width="120"
+                            Click="btnSalvar_Click" />
+
+                    <Button x:Name="btnEditar"
+                            Content="Editar"
+                            Height="35"
+                            Width="120"
+                            Margin="10,0,0,0"
+                            Click="btnEditar_Click" />
+
+                    <Button x:Name="btnExcluir"
+                            Content="Excluir"
+                            Height="35"
+                            Width="120"
+                            Margin="10,0,0,0"
+                            Click="btnExcluir_Click" />
+                </StackPanel>
+            </StackPanel>
+        </Border>
+
+        <StackPanel Grid.Row="2"
+                    Orientation="Horizontal"
+                    Margin="20,0,20,10">
+            <TextBlock Text="Data inicial:" VerticalAlignment="Center" />
+
+            <DatePicker x:Name="dpDataInicial"
+                        Width="130"
+                        Margin="5,0,15,0" />
+
+            <TextBlock Text="Data final:" VerticalAlignment="Center" />
+
+            <DatePicker x:Name="dpDataFinal"
+                        Width="130"
+                        Margin="5,0,15,0" />
+
+            <TextBlock Text="Tipo:" VerticalAlignment="Center" />
+
+            <ComboBox x:Name="cmbFiltroTipo"
+                      Width="120"
+                      Margin="5,0,15,0">
+                <ComboBoxItem Content="Todos"/>
+                <ComboBoxItem Content="Entrada" />
+                <ComboBoxItem Content="Saída" />
+            </ComboBox>
+
+            <TextBlock Text="Categoria:" VerticalAlignment="Center" />
+
+            <TextBox x:Name="txtFiltroCategoria"
+                     Width="120"
+                     Margin="5,0,15,0" />
+
+            <Button x:Name="btnFiltrar"
+                    Content="Filtrar"
+                    Width="80"
+                    Margin="0,0,10,0" 
+                    Click="btnFiltrar_Click"/>
+
+            <Button x:Name="btnLimparFiltros"
+                    Content="Limpar"
+                    Width="80" 
+                    Click="btnLimparFiltros_Click"/>
+
+        </StackPanel>
+
+            <DataGrid x:Name="dgMovimentacoes"
+          Grid.Row="3"
+          Margin="20,0,20,20"
+          AutoGenerateColumns="False"
+          IsReadOnly="True">
+
+            <DataGrid.Columns>
+
+                <DataGridTextColumn Header="Id"
+                            Binding="{Binding Id}"/>
+
+                <DataGridTextColumn Header="Descrição"
+                            Binding="{Binding Descricao}"/>
+
+                <DataGridTextColumn Header="Tipo"
+                            Binding="{Binding TipoDescricao}"/>
+
+                <DataGridTextColumn Header="Categoria"
+                            Binding="{Binding Categoria}"/>
+
+                <DataGridTextColumn Header="Valor"
+                            Binding="{Binding Valor}"/>
+
+                <DataGridTextColumn Header="Data"
+                            Binding="{Binding DataMovimento}"/>
+
+            </DataGrid.Columns>
+
+        </DataGrid>
+    </Grid>
+</Window>
