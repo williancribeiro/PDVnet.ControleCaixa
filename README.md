@@ -129,21 +129,37 @@ Exemplo:
 
 ## Como executar o projeto
 
-
-
 1. Clone ou baixe este repositório.
 
-2. Abra a solução no Visual Studio.
+2. Abra o arquivo de solução:
 
-3. Verifique se o SQL Server Express está em execução.
+   `PDVnet.ControleCaixa.slnx`
 
-4. Execute o script `CreateDatabase.sql`, caso o banco ainda não tenha sido criado.
+   no Visual Studio.
 
-5. Defina `PDVnet.ControleCaixa.UI` como projeto de inicialização.
+3. Restaure os pacotes NuGet da solução.
 
-6. Compile a solução.
+   Também é possível realizar a restauração pelo terminal:
 
-7. Execute a aplicação.
+   `dotnet restore PDVnet.ControleCaixa.slnx`
+
+4. Verifique se o SQL Server Express está em execução.
+
+5. Execute o script:
+
+   `PDVnet.ControleCaixa.Data/Scripts/CreateDatabase.sql`
+
+   caso o banco ainda não tenha sido criado.
+
+6. Verifique a ConnectionString no arquivo:
+
+   `PDVnet.ControleCaixa.UI/App.config`
+
+7. Defina `PDVnet.ControleCaixa.UI` como projeto de inicialização.
+
+8. Compile a solução.
+
+9. Execute a aplicação.
 
 
 
