@@ -70,6 +70,15 @@ O fluxo principal da aplicação segue:
 
 UI → Business → Data → SQL Server
 
+## Pré-requisitos
+
+Para executar o projeto, é necessário possuir:
+
+- Visual Studio com suporte ao desenvolvimento .NET Desktop
+- .NET 10
+- SQL Server Express
+- SQL Server Management Studio (SSMS), recomendado para criação e consulta do banco
+
 
 
 ## Configuração do banco de dados
